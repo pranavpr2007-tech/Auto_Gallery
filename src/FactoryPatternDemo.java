@@ -2,7 +2,6 @@
 import model.Car;
 import factory.CarFactory;
 
-// Client class
 public class FactoryPatternDemo {
 
     public static void main(String[] args) {

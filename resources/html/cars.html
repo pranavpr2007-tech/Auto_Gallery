@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Cars - Auto Gallery</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AUTO GALLERY</h1>
+        <p>Explore Our Cars</p>
+    </header>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/html/categories.html">Categories</a>
+    </nav>
+
+    <section class="categories">
+        <h2>Our Car Collection</h2>
+
+        <div class="category-container">
+
+            <!-- SUV -->
+            <div class="category-card" data-category="suv">
+                <h3>Hyundai Creta</h3>
+                <img src="/images/creta.png" alt="Hyundai Creta">
+                <p>Category: SUV</p>
+                <p>Fuel: Petrol / Diesel</p>
+                <p>Seating: 5</p>
+            </div>
+
+            <!-- Sedan -->
+            <div class="category-card" data-category="sedan">
+                <h3>Honda City</h3>
+                <img src="/images/city.png" alt="Honda City">
+                <p>Category: Sedan</p>
+                <p>Fuel: Petrol</p>
+                <p>Seating: 5</p>
+            </div>
+
+            <!-- Hatchback -->
+            <div class="category-card" data-category="hatchback">
+                <h3>Maruti Swift</h3>
+                <img src="/images/swift.png" alt="Maruti Swift">
+                <p>Category: Hatchback</p>
+                <p>Fuel: Petrol</p>
+                <p>Seating: 5</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>Auto Gallery | Car Dealership Showroom</p>
+    </footer>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const selectedCategory = params.get("type");
+
+        const cars = document.querySelectorAll(".category-card");
+
+        cars.forEach(function(car) {
+
+            if (car.dataset.category === selectedCategory) {
+                car.style.display = "block";
+            } else {
+                car.style.display = "none";
+            }
+
+        });
+    </script>
+
+</body>
+</html>
