@@ -20,35 +20,8 @@
     <section class="categories">
         <h2>Our Car Collection</h2>
 
-        <div class="category-container">
-
-            <!-- SUV -->
-            <div class="category-card" data-category="suv">
-                <h3>Hyundai Creta</h3>
-                <img src="/images/creta.png" alt="Hyundai Creta">
-                <p>Category: SUV</p>
-                <p>Fuel: Petrol / Diesel</p>
-                <p>Seating: 5</p>
-            </div>
-
-            <!-- Sedan -->
-            <div class="category-card" data-category="sedan">
-                <h3>Honda City</h3>
-                <img src="/images/city.png" alt="Honda City">
-                <p>Category: Sedan</p>
-                <p>Fuel: Petrol</p>
-                <p>Seating: 5</p>
-            </div>
-
-            <!-- Hatchback -->
-            <div class="category-card" data-category="hatchback">
-                <h3>Maruti Swift</h3>
-                <img src="/images/swift.png" alt="Maruti Swift">
-                <p>Category: Hatchback</p>
-                <p>Fuel: Petrol</p>
-                <p>Seating: 5</p>
-            </div>
-
+        <div class="category-container" id="carContainer">
+            <p>Loading cars...</p>
         </div>
     </section>
 
@@ -57,20 +30,58 @@
     </footer>
 
     <script>
+
+        // Image paths for each car
+        const carImages = {
+            "Hyundai Creta": "/images/creta.png",
+            "Honda City": "/images/city.png",
+            "Maruti Swift": "/images/swift.png"
+        };
+
+        // Get the selected category from the URL
         const params = new URLSearchParams(window.location.search);
         const selectedCategory = params.get("type");
 
-        const cars = document.querySelectorAll(".category-card");
+        // Request car information from Java
+        fetch("/cars")
+            .then(response => response.json())
+            .then(cars => {
 
-        cars.forEach(function(car) {
+                const container = document.getElementById("carContainer");
+                container.innerHTML = "";
 
-            if (car.dataset.category === selectedCategory) {
-                car.style.display = "block";
-            } else {
-                car.style.display = "none";
-            }
+                // Display cars received from Java
+                cars.forEach(function(car) {
 
-        });
+                    if (!selectedCategory ||
+                        car.category.toLowerCase() === selectedCategory.toLowerCase()) {
+
+                        const card = document.createElement("div");
+                        card.className = "category-card";
+
+                        card.innerHTML = `
+                            <h3>${car.name}</h3>
+
+                            <img src="${carImages[car.name]}"
+                                 alt="${car.name}">
+
+                            <p>Category: ${car.category}</p>
+                            <p>Fuel: ${car.fuel}</p>
+                            <p>Seating: ${car.seating}</p>
+                        `;
+
+                        container.appendChild(card);
+                    }
+                });
+
+            })
+            .catch(error => {
+                document.getElementById("carContainer").innerHTML =
+                    "<p>Unable to load cars. Please try again.</p>";
+
+                console.log("Error:", error);
+            });
+
     </script>
 
 </body>
